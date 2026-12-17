@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+.card {
+  background-color: var(--color-bg-surface);
+  border-radius: 18px;
+  padding: 1.75rem;
+}

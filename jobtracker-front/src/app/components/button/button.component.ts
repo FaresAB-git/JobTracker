@@ -12,6 +12,7 @@ export class ButtonComponent {
   variant = input<ButtonVariant>('neutral');
   type = input<'button' | 'submit'>('button');
   disabled = input<boolean>(false);
+  fullWidth = input<boolean>(false);
 
   clicked = output<void>();
 

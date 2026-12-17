@@ -7,10 +7,12 @@
   width: 100%;
 }
 
-.label{
+.label {
+  display: block;
+  margin-bottom: 6px;
   color: var(--color-text-secondary);
   font-weight: 600;
-  font-size: 12px;
+  font-size: var(--font-size-label);
 }
 
 input {
@@ -20,7 +22,15 @@ input {
   border-radius: 10px;
   height: 40px;
   background-color: var(--color-bg-field);
-  padding-inline: 10px;
+  padding-inline: 12px;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--color-accent);
 }
 
 input.invalid {

@@ -2,6 +2,10 @@
   display: inline-block;
 }
 
+:host:has(.full) {
+  display: block;
+}
+
 .btn {
   font-family: var(--font-heading);
   font-weight: 500;
@@ -11,6 +15,10 @@
   border: none;
   cursor: pointer;
   transition: opacity 0.15s ease, transform 0.05s ease;
+}
+
+.btn.full {
+  width: 100%;
 }
 
 .btn:hover {
