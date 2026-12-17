@@ -1,1 +1,29 @@
-<p>register works!</p>
+<div class="auth-page">
+  <app-card>
+    <div class="auth-logo"></div>
+    <h1 class="auth-title">Créer un compte</h1>
+    <p class="auth-subtitle">Centralise toutes tes candidatures au même endroit.</p>
+
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="auth-row">
+        <app-input label="Prénom" formControlName="firstName" />
+        <app-input label="Nom" formControlName="lastName" />
+      </div>
+      <app-input label="E-mail" type="email" formControlName="email" />
+      <app-input label="Mot de passe" type="password" formControlName="password" />
+      <p class="auth-hint">12 caractères minimum</p>
+
+      @if (errorMessage()) {
+        <p class="auth-error">{{ errorMessage() }}</p>
+      }
+
+      <app-button type="submit" variant="accent" [fullWidth]="true" [disabled]="loading()">
+        {{ loading() ? 'Création…' : 'Créer mon compte' }}
+      </app-button>
+    </form>
+
+    <p class="auth-footer">
+      Déjà un compte ? <a routerLink="/login">Se connecter</a>
+    </p>
+  </app-card>
+</div>
