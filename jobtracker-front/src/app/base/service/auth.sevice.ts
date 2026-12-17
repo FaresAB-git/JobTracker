@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AuthResponse, LoginRequest, RegisterRequest, User } from '../mapping/auth.types';
+import {Router} from '@angular/router';
 
 const TOKEN_KEY = 'jobstracker.token';
 const EXPIRES_AT_KEY = 'jobstracker.expiresAt';
@@ -11,6 +12,7 @@ const EXPIRES_AT_KEY = 'jobstracker.expiresAt';
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = environment.apiUrl;
+  private readonly router = inject(Router);
 
   private readonly _token = signal<string | null>(this.readStoredToken());
   readonly token = this._token.asReadonly();
@@ -26,10 +28,15 @@ export class AuthService {
     );
   }
 
-  clearToken(): void {
+  private clearToken(): void {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(EXPIRES_AT_KEY);
     this._token.set(null);
+  }
+
+  logout(): void {
+    this.clearToken();
+    this.router.navigate(['/login']);
   }
 
   private storeToken(token: string, expiresInSeconds: number): void {
