@@ -1,1 +1,28 @@
-<p>login works!</p>
+<div class="auth-page">
+  <app-card>
+    <div class="auth-logo"></div>
+    <h1 class="auth-title">Ton suivi</h1>
+    <p class="auth-subtitle">Reprends là où tu t'es arrêté.</p>
+
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+      @if (justRegistered()) {
+        <p class="auth-info">Compte créé, tu peux te connecter.</p>
+      }
+
+      <app-input label="E-mail" type="email" formControlName="email" />
+      <app-input label="Mot de passe" type="password" formControlName="password" />
+
+      @if (errorMessage()) {
+        <p class="auth-error">{{ errorMessage() }}</p>
+      }
+
+      <app-button type="submit" variant="accent" [fullWidth]="true" [disabled]="loading()">
+        {{ loading() ? 'Connexion…' : 'Se connecter' }}
+      </app-button>
+    </form>
+
+    <p class="auth-footer">
+      Pas de compte ? <a routerLink="/register">Créer un compte</a>
+    </p>
+  </app-card>
+</div>
