@@ -1,1 +1,71 @@
-<p>account works!</p>
+<div class="account-page">
+  <header class="account-header">
+    <div>
+      <p class="account-overline">Mon compte</p>
+      <h1 class="account-title">
+        @if (user.value(); as currentUser) {
+          {{ currentUser.firstName }} {{ currentUser.lastName }}
+        } @else {
+          Mon compte
+        }
+      </h1>
+    </div>
+    <app-button variant="neutral" (clicked)="logout()">Se déconnecter</app-button>
+  </header>
+
+  @if (user.isLoading()) {
+    <p class="account-muted">Chargement…</p>
+  } @else if (user.error()) {
+    <p class="auth-error">Impossible de charger ton compte.</p>
+  } @else {
+    <app-card>
+      <h2 class="section-title">Mes informations</h2>
+      <form class="account-form" [formGroup]="infoForm" (ngSubmit)="saveInfo()">
+        <div class="auth-row">
+          <app-input label="Prénom" formControlName="firstName" />
+          <app-input label="Nom" formControlName="lastName" />
+        </div>
+        <app-input label="E-mail" type="email" formControlName="email" />
+
+        @if (infoMessage()) {
+          <p class="auth-info">{{ infoMessage() }}</p>
+        }
+        @if (infoError()) {
+          <p class="auth-error">{{ infoError() }}</p>
+        }
+
+        <div class="account-actions">
+          <app-button type="submit" variant="primary" [disabled]="infoSaving()">Enregistrer</app-button>
+        </div>
+      </form>
+    </app-card>
+
+    <app-card>
+      <h2 class="section-title">Mot de passe</h2>
+      <form class="account-form" [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+        <app-input label="Mot de passe actuel" type="password" formControlName="currentPassword" />
+        <app-input label="Nouveau mot de passe" type="password" formControlName="newPassword" />
+        <p class="auth-hint">12 caractères minimum</p>
+
+        @if (passwordMessage()) {
+          <p class="auth-info">{{ passwordMessage() }}</p>
+        }
+        @if (passwordError()) {
+          <p class="auth-error">{{ passwordError() }}</p>
+        }
+
+        <div class="account-actions">
+          <app-button type="submit" variant="primary" [disabled]="passwordSaving()">Modifier</app-button>
+        </div>
+      </form>
+    </app-card>
+
+    <app-card>
+      <h2 class="section-title danger">Supprimer mon compte</h2>
+      <p class="account-muted">Ton compte et toutes tes données (offres, candidatures…) seront effacés.</p>
+      <div class="account-actions">
+        <app-button variant="neutral" (clicked)="deleteAccount()">Supprimer mon compte</app-button>
+      </div>
+    </app-card>
+  }
+</div>
